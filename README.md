@@ -1,97 +1,134 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# RN Expense Tracker (React Native CLI)
 
-# Getting Started
+A production-style expense tracker built with **React Native CLI + TypeScript + Yarn** using a layered architecture.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+This app lets you:
+- add expenses with title, amount, and category
+- filter by category
+- view total spending for active filter
+- delete expenses
+- keep data persisted locally (AsyncStorage)
 
-## Step 1: Start Metro
+## Tech Stack
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- React Native CLI (bare project)
+- TypeScript
+- Yarn (classic)
+- AsyncStorage for local persistence
+- ESLint for code quality
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Architecture
 
-```sh
-# Using npm
-npm start
+The project is intentionally structured in layers to keep business logic separate from UI:
 
-# OR using Yarn
+- `src/domain`
+  - core business models and rules
+  - `expense.ts`: entity types, category constants, validation, and expense factory
+- `src/data`
+  - data access and persistence layer
+  - `expenseRepository.ts`: load and save expenses from AsyncStorage
+- `src/features/expenses`
+  - feature state and orchestration
+  - `expenseReducer.ts`: reducer and state transitions
+  - `useExpenseTracker.ts`: business-facing hook used by UI
+- `src/presentation`
+  - UI layer (screen + reusable components)
+  - `screens/ExpenseTrackerScreen.tsx`: top-level expense UI
+  - `components/*`: form, summary, list, and category chips
+- `src/helpers`
+  - shared UI helpers/utilities
+  - `formulas.ts`: responsive helpers (`WIDTH_BASE_RATIO`, `HEIGHT_BASE_RATIO`, `WITHD_BASE_RATIO`, `FONT_SIZE`)
+
+## Responsive Design Strategy
+
+This project uses ratio-based scaling inspired by your PlotPick helper style:
+
+- `WIDTH_BASE_RATIO(value)` scales values based on a design width
+- `HEIGHT_BASE_RATIO(value)` scales values based on a design height
+- `WITHD_BASE_RATIO(value)` is provided as compatibility alias
+- `FONT_SIZE(value)` scales typography consistently
+
+These helpers are applied across major UI components to improve rendering on different screen sizes.
+
+## Prerequisites
+
+Before running, complete React Native environment setup:
+- [React Native CLI setup guide](https://reactnative.dev/docs/environment-setup)
+
+Also ensure:
+- Node.js installed (the generated template expects a recent version)
+- Yarn available
+- Android Studio (for Android)
+- Xcode + CocoaPods (for iOS on macOS)
+
+## Install and Run
+
+From project root:
+
+```bash
+yarn install --ignore-engines
+```
+
+Start Metro:
+
+```bash
 yarn start
 ```
 
-## Step 2: Build and run your app
+Run Android:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
+```bash
 yarn android
 ```
 
-### iOS
+Run iOS (macOS):
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
+```bash
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
+cd ios && bundle exec pod install && cd ..
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Useful Scripts
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+- `yarn start` - run Metro bundler
+- `yarn android` - build and run Android app
+- `yarn ios` - build and run iOS app
+- `yarn lint` - run ESLint
+- `yarn test` - run tests
 
-## Step 3: Modify your app
+If Node engine checks block script execution in your environment, run:
 
-Now that you have successfully run the app, let's make changes!
+```bash
+YARN_IGNORE_ENGINES=1 yarn lint
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Core App Flow
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+1. App boots into `ExpenseTrackerScreen`
+2. `useExpenseTracker` loads saved expenses from AsyncStorage
+3. User adds an expense from form (validated in domain rules)
+4. State updates via reducer actions
+5. Updated list is persisted automatically
+6. Summary recalculates totals based on active category filter
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Future Improvements
 
-## Congratulations! :tada:
+- monthly and weekly analytics
+- charts by category
+- budget targets and overspend alerts
+- edit existing expense flow
+- export data (CSV/PDF)
 
-You've successfully run and modified your React Native App. :partying_face:
+## Troubleshooting
 
-### Now what?
+- If iOS build fails after dependency changes, run:
+  - `cd ios && bundle exec pod install`
+- If Metro cache causes stale behavior:
+  - restart Metro and clear cache
+- If Yarn engine incompatibility appears:
+  - use `--ignore-engines` or upgrade Node
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## License
 
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Private project for learning and production experimentation.

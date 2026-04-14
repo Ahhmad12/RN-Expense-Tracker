@@ -8,10 +8,11 @@ import {
   StyleSheet,
   Text,
 } from 'react-native';
-import {useExpenseTracker} from '../../features/expenses/useExpenseTracker';
-import {ExpenseForm} from '../components/ExpenseForm';
-import {ExpenseList} from '../components/ExpenseList';
-import {ExpenseSummary} from '../components/ExpenseSummary';
+import { useExpenseTracker } from '../../features/expenses/useExpenseTracker';
+import { FONT_SIZE, HEIGHT_BASE_RATIO, WIDTH_BASE_RATIO } from '../../helpers/formulas';
+import { ExpenseForm } from '../components/ExpenseForm';
+import { ExpenseList } from '../components/ExpenseList';
+import { ExpenseSummary } from '../components/ExpenseSummary';
 
 export const ExpenseTrackerScreen = () => {
   const {
@@ -62,18 +63,19 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContainer: {
-    padding: 16,
-    paddingBottom: 32,
-    gap: 14,
+    padding: WIDTH_BASE_RATIO(16),
+    paddingBottom: HEIGHT_BASE_RATIO(32),
+    gap: HEIGHT_BASE_RATIO(14),
   },
   title: {
     color: '#F9FAFB',
-    fontSize: 28,
+    fontSize: FONT_SIZE(28),
     fontWeight: '700',
   },
   subtitle: {
     color: '#9CA3AF',
-    marginTop: 4,
-    marginBottom: 8,
+    marginTop: HEIGHT_BASE_RATIO(4),
+    marginBottom: HEIGHT_BASE_RATIO(8),
+    fontSize: FONT_SIZE(14),
   },
 });

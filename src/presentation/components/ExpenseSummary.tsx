@@ -1,8 +1,9 @@
 import React from 'react';
-import {StyleSheet, Text, View} from 'react-native';
-import {ExpenseCategory} from '../../domain/expense';
-import {ExpenseFilter} from '../../features/expenses/expenseReducer';
-import {CategoryChip} from './CategoryChip';
+import { StyleSheet, Text, View } from 'react-native';
+import { ExpenseCategory } from '../../domain/expense';
+import { ExpenseFilter } from '../../features/expenses/expenseReducer';
+import { FONT_SIZE, HEIGHT_BASE_RATIO, WIDTH_BASE_RATIO } from '../../helpers/formulas';
+import { CategoryChip } from './CategoryChip';
 
 type Props = {
   activeFilter: ExpenseFilter;
@@ -44,20 +45,21 @@ export const ExpenseSummary = ({
 const styles = StyleSheet.create({
   card: {
     backgroundColor: '#1F2937',
-    borderRadius: 12,
-    padding: 14,
+    borderRadius: WIDTH_BASE_RATIO(12),
+    padding: WIDTH_BASE_RATIO(14),
     borderWidth: 1,
     borderColor: '#374151',
   },
   sectionTitle: {
     color: '#F9FAFB',
-    fontSize: 18,
+    fontSize: FONT_SIZE(18),
     fontWeight: '600',
-    marginBottom: 10,
+    marginBottom: HEIGHT_BASE_RATIO(10),
   },
   totalLabel: {
     color: '#D1D5DB',
-    marginBottom: 10,
+    marginBottom: HEIGHT_BASE_RATIO(10),
+    fontSize: FONT_SIZE(14),
   },
   totalAmount: {
     color: '#34D399',
@@ -66,6 +68,6 @@ const styles = StyleSheet.create({
   categoryRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: WIDTH_BASE_RATIO(8),
   },
 });

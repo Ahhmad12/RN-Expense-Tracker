@@ -1,7 +1,8 @@
-import React, {useState} from 'react';
-import {Alert, Pressable, StyleSheet, Text, TextInput, View} from 'react-native';
-import {ExpenseCategory} from '../../domain/expense';
-import {CategoryChip} from './CategoryChip';
+import React, { useState } from 'react';
+import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ExpenseCategory } from '../../domain/expense';
+import { FONT_SIZE, HEIGHT_BASE_RATIO, WIDTH_BASE_RATIO } from '../../helpers/formulas';
+import { CategoryChip } from './CategoryChip';
 
 type Props = {
   categories: readonly ExpenseCategory[];
@@ -11,7 +12,7 @@ type Props = {
   };
 };
 
-export const ExpenseForm = ({categories, onAdd}: Props) => {
+export const ExpenseForm = ({ categories, onAdd }: Props) => {
   const [title, setTitle] = useState('');
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState<ExpenseCategory>(categories[0]);
@@ -69,47 +70,48 @@ export const ExpenseForm = ({categories, onAdd}: Props) => {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: '#1F2937',
-    borderRadius: 12,
-    padding: 14,
+    borderRadius: WIDTH_BASE_RATIO(12),
+    padding: WIDTH_BASE_RATIO(14),
     borderWidth: 1,
     borderColor: '#374151',
   },
   sectionTitle: {
     color: '#F9FAFB',
-    fontSize: 18,
+    fontSize: FONT_SIZE(18),
     fontWeight: '600',
-    marginBottom: 10,
+    marginBottom: HEIGHT_BASE_RATIO(10),
   },
   input: {
     backgroundColor: '#111827',
     borderColor: '#374151',
     borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    borderRadius: WIDTH_BASE_RATIO(10),
+    paddingHorizontal: WIDTH_BASE_RATIO(12),
+    paddingVertical: HEIGHT_BASE_RATIO(10),
     color: '#F9FAFB',
-    marginBottom: 10,
+    marginBottom: HEIGHT_BASE_RATIO(10),
+    fontSize: FONT_SIZE(14),
   },
   label: {
     color: '#D1D5DB',
-    fontSize: 13,
-    marginBottom: 8,
+    fontSize: FONT_SIZE(13),
+    marginBottom: HEIGHT_BASE_RATIO(8),
   },
   categoryRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: WIDTH_BASE_RATIO(8),
   },
   addButton: {
-    marginTop: 12,
+    marginTop: HEIGHT_BASE_RATIO(12),
     backgroundColor: '#10B981',
-    borderRadius: 10,
+    borderRadius: WIDTH_BASE_RATIO(10),
     alignItems: 'center',
-    paddingVertical: 11,
+    paddingVertical: HEIGHT_BASE_RATIO(11),
   },
   addButtonText: {
     color: '#062E1F',
     fontWeight: '700',
-    fontSize: 14,
+    fontSize: FONT_SIZE(14),
   },
 });

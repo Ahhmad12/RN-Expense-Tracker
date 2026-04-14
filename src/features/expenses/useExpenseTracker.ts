@@ -23,7 +23,6 @@ export const useExpenseTracker = () => {
     };
 
     hydrate().catch(() => {
-      // Ignore hydration errors and continue with empty state.
     });
     return () => {
       isMounted = false;
@@ -33,7 +32,6 @@ export const useExpenseTracker = () => {
   useEffect(() => {
     if (!state.isLoading) {
       expenseRepository.saveExpenses(state.expenses).catch(() => {
-        // Ignore persistence errors to avoid blocking UI updates.
       });
     }
   }, [state.expenses, state.isLoading]);
